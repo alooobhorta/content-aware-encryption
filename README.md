@@ -33,7 +33,7 @@ Decryption reverses the exact steps.
 
 ## Important protocol fix
 
-Your written protocol says the AES key is derived from `MasterKey + nonce`, but it also says the nonce is only inside the encrypted header. That is impossible during decryption, because the program needs the nonce before it can derive the AES key and decrypt the header.
+Our written protocol says the AES key is derived from `MasterKey + nonce`, but it also says the nonce is only inside the encrypted header. That is impossible during decryption, because the program needs the nonce before it can derive the AES key and decrypt the header.
 
 So this C++ version stores the nonce outside the AES ciphertext and also repeats it inside the encrypted header:
 
