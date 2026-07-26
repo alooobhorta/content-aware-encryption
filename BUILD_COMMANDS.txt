@@ -1,0 +1,18 @@
+Linux/Ubuntu:
+  sudo apt update
+  sudo apt install -y build-essential cmake libssl-dev libopencv-dev dcmtk libdcmtk-dev
+  mkdir build && cd build
+  cmake .. -DUSE_DCMTK=ON -DCMAKE_BUILD_TYPE=Release
+  cmake --build . -j
+
+Windows with vcpkg:
+  vcpkg install openssl opencv dcmtk
+  cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DUSE_DCMTK=ON -DCMAKE_BUILD_TYPE=Release
+  cmake --build build --config Release
+
+Encrypt:
+  ./medical_crypto encrypt --in image.dcm --out cipher_output.bin --key MySecretMasterKey123 --preview-dir previews
+
+Decrypt:
+  ./medical_crypto decrypt --in cipher_output.bin --out recovered.png --key MySecretMasterKey123
+  ./medical_crypto decrypt --in cipher_output.bin --out decrypted.dcm --key MySecretMasterKey123 --dicom-template image.dcm
