@@ -1,0 +1,10 @@
+^C:\USERS\ACIN\DOCUMENTS\CRYPTO\MEDICAL_IMAGE_CRYPTO_CPP\BUILD\CMAKEFILES\825A392F8FBCBCB0B32F07CE95A919C7\GENERATE.STAMP.RULE
+setlocal
+C:\msys64\ucrt64\bin\cmake.exe -SC:/Users/acin/Documents/Crypto/medical_image_crypto_cpp -BC:/Users/acin/Documents/Crypto/medical_image_crypto_cpp/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/acin/Documents/Crypto/medical_image_crypto_cpp/build/medical_image_crypto_cpp.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\build\CMakeFiles\825a392f8fbcbcb0b32f07ce95a919c7\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1FBFAC73-081B-3D6C-B9A9-F507C13CE61B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
