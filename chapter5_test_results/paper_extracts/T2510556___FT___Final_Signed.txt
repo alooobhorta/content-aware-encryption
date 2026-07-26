@@ -1,0 +1,380 @@
+Available online at www.sciencedirect.com
+
+ScienceDirect
+Procedia Computer Science 218 (2023) 918–926
+
+International Conference on Machine Learning and Data Engineering
+2D Lorentz Chaotic Model Coupled with Logistic Chaotic Model for Medical Image Encryption: Towards Ensuring Security for Teleradiology
+Siju John a, S.N Kumar b
+aLincoln University College,Kota Bharu, 15050
+bDepartment of EEE, Amal Jyothi College of Engineering, Kanjirappally, 686518
+
+
+Abstract
+
+Medical images play pivotal role in health care sector for disease diagnosis and therapeutic planning. Encryption algorithms are widely used in medical image processing for ensuring privacy in data transfer. This research work proposes a hybrid chaotic model, 2D Lorentz Chaotic model coupled with the Logistic chaotic model for the encryption/decryption of medical DICOM CT images. Prior to encryption, preprocessing was done by the median filter. The hybrid chaotic model scrambles the rows and columns of the image and bitwise XOR operation is carried out to generate the encrypted image. The performance metrics reveals the proficiency of the approach utilized in this research work, the mean PSNR value was 73.45, mean NPCR value was 99.99 and mean UACI value was 26.03. The hybrid encryption model outperforms the existing encryption techniques and paves the way towards the teleradiology applications. The encrypted image can be transferred through the cloud network and the receiver side node can decrypt the image. The decrypted image equality was found to be proficient for healthcare applications.
+© 2023 The Authors. Published by Elsevier B.V.
+This is an open access article under the CC BY-NC-ND license (https://creativecommons.org/licenses/by-nc-nd/4.0)
+Peer-review under responsibility of the scientific committee of the International Conference on Machine Learning and Data Engineering
+Keywords: encryption,image processing, teleradiology
+
+
+Introduction
+
+Image security play’s vital role in the transmission of data from one node to another node. In chaotic system of digital image generation for encryption, the hash value is embedded during the process of chaotic key generation. As a result, the security level can be significantly improved from the initial state, dynamic changing of key values also improves the security [1]. In [2] also, the Lorentz chaotic system was applied for image encryption and for decorrelation of pixel values, noise was added. The computation time was found to be low, since there one round of substitution and permutation was applied. In [3], the secure hash algorithm (SHA-3) and adaptive differential evolution
+
+
+
+
+
+
+1877-0509 © 2023 The Authors. Published by Elsevier B.V.
+This is an open access article under the CC BY-NC-ND license (https://creativecommons.org/licenses/by-nc-nd/4.0)
+Peer-review under responsibility of the scientific committee of the International Conference on Machine Learning and Data Engineering
+10.1016/j.procs.2023.01.072
+
+
+(ADE) are used for solving the challenges faced by classical encryption system. The optimization process was done by ADE on the input parameters, whereas SHA generates the secret key, can resist different security attacks [3]. A hybrid combination of Lorentz chaotic map and gingerbread-man chaotic map was employed in [4] for the image encryption. Lorentz chaotic map was initially applied to decorrelate the pixel values, after XOR operation of scrambled image with the random matrix, gingerbread-man chaotic map was applied to generate the cipher image. The encryption of RGB images using DNA cryptography model was proposed in [5]. Lorentz and Rosseler chaotic system were applied at the initial stage and for the refinement of encryption model, 2D logistic chaotic function was also applied. The performance metrics evaluation suggests the application of this encryption model for healthcare and forensic application. The hybrid combination of 3D Lorentz chaotic and Rossler chaotic function was employed in [6] for image encryption, the proposed encryption model resists classical attacks. 3D Lorentz chaotic function was utilized in
+[7] for the encryption of images, encryption process was based on shuffling method through fractals and 3D Lorenz chaotic map. A secured cryptography system was proposed in [8] utilizing the hyperchaotic Lorentz system, the key stream was related to the input plain text image apart from the key values, hence it resists against different classical attacks. The SCAN technique along with the chaotic tent map was deployed in [9] for the encryption of images, spiral SCAN model was used for higher order 4 bit planes and diagonal SCAN model was used for lower order four bit planes. In [10], the improved Lorentz chaotic model termed as Lorentz 96 was employed for the encryption of images. The fractional fourier transform along with the optical bit plane jig saw transform was utilized in [11] for ensuring the security of medical images. The block based encryption with multiple chaos are proposed in [12] for the encryption of images, focusing on region of interest. Partial image encryption focusing on the permutation and diffusion was put forward in [13] for image encryption, computation time was lowered. The security aspect of medical images for telemedicine application was highlighted in [14], the importance of watermarking in ensuring security for health care sector was proposed in [15]. The paper organization is as follows; section 2 highlights the hybrid chaotic algorithm for image encryption, the simulation results was put forward in section 3 with real time CT images as input, performance validation was done by appropriate metrics. Conclusion is finally drawn in section 4.
+
+Materials and Methods
+
+Hybrid Encryption Model-2D Lorentz Chaotic Algorithm Coupled with 2D Logistic Chaotic Algorithm
+
+Chaotic models are utilized in many real-world applications. Chaotic systems are useful for image encryption methods because they have various parameters that affect the system's behaviour. In this research work for encryption 2-D Lorenz chaotic system coupled with the logistic chaotic model is used. The level of complexity in the chaotic mapping algorithm is low. The proposed encryption and decryption scheme in this research work improves the security.
+𝑦𝑛+1 = 𝜇𝑦𝑛(1 − 𝑦𝑛)	(1)
+𝑦1,𝑛+1 = (1 + 𝑎ℎ)𝑦1,𝑛 − ℎ𝑦1,𝑛𝑦2,𝑛
+{	2 }	(2)
+𝑦2,𝑛+1 = (1 − ℎ)𝑦1,𝑛 + h(𝑦1,𝑛)
+Equation (1) is the Logistic mapping equation, when 3.569945672	< μ ≤ 4, the system is in a chaotic state.
+Equation (2) is the mapping equation of the two- dimensional discrete Lorentz chaotic system. When the parameters a ∈ [0.9, 1] and h ∈ [0.9, 1], the system complexity increases. In image encryption models, parameters are chosen
+in such a manner that, it is difficult to crack. The hybrid chaotic function generates key values for the input image, scrambling and bitwise XOR operation was performed to generate encrypted image.
+
+
+Medical Image Encryption using Hybrid Chaotic Model
+
+The step-by-step procedure in the proposed medical image encryption are as follows
+Step 1: Convert the input color image 𝑅𝑐𝑜𝑙𝑜𝑟 to a grayscale image 𝑅𝐺𝑟𝑎𝑦 by reading the original image. 𝑅𝐺𝑟𝑎𝑦 is written as Follows
+
+
+
+
+𝑅𝐺𝑟𝑎𝑦 = (
+)	(3)
+
+
+Step 2: Convert the grey image pixel value from decimal to binary form
+Step 3: Create two group of sequences using hybrid encryption model, 𝑌𝐻 and 𝑌𝑉 ,
+𝑌𝐻 = {𝑌𝐻1, 𝑌𝐻2, 𝑌𝐻3, … , 𝑌𝐻𝑚}	(4)
+𝑌𝑉 = {𝑌𝑉1, 𝑌𝑉2, 𝑌𝑉3, … , 𝑌𝑉8𝑛}	(5)
+Step 4: Scramble the rows and columns, utilizing the chaotic groups in step 2, the resultant image matrix are as follows
+
+
+𝑅En1Dec = (
+)	(6)
+
+
+
+
+𝑅En1Dec = (
+)	(7)
+
+
+Where,
+𝑅𝐻𝑖,𝑉𝑗𝑗 = 𝑏𝑖𝑛2𝑑𝑒𝑐(𝑅ℎ𝑖,𝑗𝑗×8−7𝑅ℎ𝑖,𝑗𝑗×8−6𝑅ℎ𝑖,𝑗𝑗×8−5𝑅ℎ𝑖,𝑗𝑗×8−4𝑅ℎ𝑖,𝑗𝑗×8−3𝑅ℎ𝑖,𝑗𝑗×8−2𝑅ℎ𝑖,𝑗𝑗×8−1𝑅ℎ𝑖,𝑗𝑗×8)	(8)
+Step 5: Convert 𝑅𝐸𝑛1𝐵𝑖𝑛 from 2D to a 1D sequence. 𝑅𝐸𝑛1𝐵𝑖𝑛1𝐷 ,
+𝑅𝐸𝑛1𝐵𝑖𝑛1𝐷 = {𝑟1, 𝑟2, 𝑟3, … , 𝑟𝑚𝑛}	(9)
+Step 6: Create two-dimensional chaotic sequences 𝑌1 and 𝑌2 by using equation 2.
+𝑌1 = {𝑌1,1, 𝑌1,2, 𝑌1,3, … , 𝑌1,𝑚𝑛}	(10)
+𝑌2 = {𝑌2,1, 𝑌2,2, 𝑌2,3, … , 𝑌2,𝑚𝑛}	(11)
+Step 7: Equation 3 is used to process 𝑌1 and 𝑌2:
+𝑌𝑖 = 𝑓𝑙𝑜𝑜𝑟(𝑚𝑜𝑑(𝑌𝑖 × 1014), 256)	(12)
+where i = 1, 2.
+Step 8: After step 7, convert 𝑌1 and 𝑌2 to binary form. 𝐵1 and 𝐵2 are the binary sequences. Step 9: To get 𝐾1 = 𝑏𝑖𝑡𝑥𝑜𝑟(𝑅𝐸𝑛1𝐵𝑖𝑛1𝐷 , 𝐵1), perform bitwise XOR between 𝑅𝐸𝑛1𝐵𝑖𝑛 and 𝐵1 Step 10: To create 𝐾2 = 𝑏𝑖𝑡𝑥𝑜𝑟(𝐾1, 𝐵2) , perform bitwise XOR between the 𝐾1 and 𝐵2.
+Step 11: Convert binary 𝐾2 to decimal, then back to 2D form. The encrypted image is denoted by the letter K.
+𝐾𝑖1,𝑗𝑗1	𝐾𝑖1,𝑗𝑗2	…	𝐾𝑖1,𝑗𝑗𝑛
+
+𝐾 = ( 𝐾𝑖2,𝑗𝑗1	𝐾𝑖2,𝑗𝑗2	…	𝐾𝑖2,𝑗𝑗𝑛
+…	…	…	…
+𝐾𝑗𝑗𝑚,𝑉1	𝐾𝑖𝑚,𝑗𝑗2	…	𝐾𝑖𝑚,𝑗𝑗𝑛
+)	(13)
+
+
+Medical Image Decryption using Hybrid Chaotic Model
+
+The following are the steps deployed to generate the decrypted image in the receiver node side. Step 1: Take encrypted image K and then convert K into a 1D sequence 𝐾𝑑𝑒𝑐𝐼𝐷 .
+Step 2: 𝐾𝑑𝑒𝑐𝐼𝐷 is converted to 𝐾𝑏𝑖𝑛𝐼𝐷, a binary 1D sequence.
+Step 3: Create 2D chaotic sequences 𝑌1 and 𝑌2 using equation 2, where
+𝑌1 = {𝑌1,1, 𝑌1,2, 𝑌1,3, … , 𝑌1,𝑚𝑛}	(14)
+𝑌2 = {𝑌2,1, 𝑌2,2, 𝑌2,3, … , 𝑌2,𝑚𝑛}	(15)
+Step 4: Equation 3 is used to process 𝑌1 and 𝑌2.
+Step 5: After step 4, convert 𝑌1 and 𝑌2 to a binary form and then get 𝐵1 and 𝐵2 as the binary sequences. Step 6: To get 𝐶1 = 𝑏𝑖𝑡𝑥𝑜𝑟(𝐾𝑏𝑖𝑛1𝐷 , 𝐵1) , perform bitwise Xor between 𝐾𝑏𝑖𝑛1𝐷 and 𝐵2
+
+
+Step 7: To create 𝐶2 = 𝑏𝑖𝑡𝑥𝑜𝑟(𝐶1 , 𝐵2), perform bitwise Xor between 𝐶1 and 𝐵1
+Step 8: Convert the 1D C2 sequence to 2D sequence.
+Step 9: Use Lorentz model for creating two sets of chaotic sequences, YH and YV,
+𝑌𝐻 = {𝑌𝐻1, 𝑌𝐻2, 𝑌𝐻3, … , 𝑌𝐻𝑚}	(16)
+𝑌𝑉 = {𝑌𝑉1, 𝑌𝑉2, 𝑌𝑉3, … , 𝑌𝑉8𝑛}	(17)
+Step 10: Reverse scrambling is done and binary values are converted into decimal values (C), the C represents the decrypted image.
+
+The two stage chaotic model was employed in this research work for the storage and transmission of medical data. The algorithms are tested on DICOM CT images and validated by the performance metrics. The proposed hybrid encryption model was found to generate proficient results for gray scale and color images. The two stage chaotic model improves the security and makes the robust against different types of attacks. Prior to encryption, the preprocessing was done by median filter, since the CT images are usually corrupted by the gaussian noise.
+
+Results and Discussion
+
+This research work proposes hybrid encryption Model for the encryption/decryption of medical images. The real time abdomen CT images utilized in this research work was obtained from Metro Scans and Research Laboratory, Trivandrum. The performance metrics [16][17] validation for the 2D Chaotic Lorentz Model coupled with Logistic Chaotic model are as follows; Histogram Deviation estimates the difference between the original and encrypted images. Encryption is efficient, when HD value is high. It relies on the input and encrypted image histograms. The Histogram deviation (HD) is expressed as follows
+
+𝑑0+d255
+∑255
+
+(
+𝐻𝐷 =
+2	) + 1  di
+M X N
+(18)
+
+Where  di = amplitude of the absolute difference at the ith Gray level.
+The correlation coefficient is a vital metric that estimates the efficiency of the encryption model, lower the value of correlation measure better will be the encryption model. The Correlation coefficient (CC) measure is expressed as follows
+
+
+
+Where,
+𝑟𝑥𝑦
+=  𝑐𝑜𝑣 (𝑥,𝑦)
+√𝐷(𝑥)√𝐷(𝑦)
+(19)
+
+2
+𝐷(𝑥) = 1 ∑𝐿 = 1 (𝑥 − 1 ∑𝐿 = 1 𝑥 )	(20)
+𝐿  𝑙	𝑙	𝐿  𝐾	𝑘
+x= plain image, y= cipher image and	L= Number of pixels involved in the calculation
+𝑐𝑜𝑣(𝑥, 𝑦) = 1 ∑𝐿 = 1 (𝑥 − 1 ∑𝐿 = 1𝑥 ) (𝑦 − 1 ∑𝐿 = 1𝑦 )	(21)
+		
+
+𝐿  𝑙
+𝑙	𝐿  𝐾
+𝑘	𝑙
+𝐿  𝐾	𝑘
+
+The irregular deviation (ID) is a measure that describes how much there is a deviation between the input and encrypted images. The Irregular Deviation (ID) is expressed as follows
+∑255 |𝐻 (𝑖)− 𝑀𝐻|
+
+𝐼𝐷 =
+1=0
+𝑀 × 𝑁
+(22)
+
+Where	𝑀𝐻 = Mean value of histogram, H= Histogram of the difference image.
+An ideal encrypted image's histogram should have a uniform distribution of all grey levels. The Deviation from Identity (DI) metric calculates the difference between the encrypted image's histogram and the ideal encrypted image's histogram. The lower the DI value, the greater the encryption quality.
+
+
+𝐷𝐼 =
+∑255 |𝐻 (𝐶1)− 𝐻(𝐶)|
+
+𝑀 × 𝑁
+(23)
+
+Where 𝐻(𝐶) = Histogram of encrypted image
+
+
+
+
+𝐻(𝐶1) = {
+𝑀 ×𝑁 256
+
+, 0 𝐶𝑙 ≤ 255	(24)
+
+0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒
+The UACI estimates the mean intensity variation between the two images, a high value of UACI is an indication of proficient encryption model. The UACI is expressed as follows
+
+𝑀	𝑁
+1
+𝐶1 (𝑖,𝑗𝑗)− 𝐶 (  )
+
+𝑈𝐴𝐶𝐼 =
+[ ∑	∑
+𝑀 × 𝑁
+255
+2 𝑖,𝑗𝑗 ] × 100%	(25)
+
+
+Where CK= Ciphered images: k= {1,2}
+𝑖 = 1  𝑗𝑗 = 1
+
+The NPCR determines the measure of how much percentage difference is there in two images. Higher value of NPCR indicates the proficiency of the encryption model, the NPCR metric is expressed as follows
+∑𝑀  ∑𝑁=1 𝐷(𝑖,𝑗𝑗)
+
+
+Where’
+𝑁𝑃𝐶𝑅 =  𝑖=1  𝑗    𝑗	 × 100%	(26)
+𝑀× 𝑁
+
+𝐷(𝑖, 𝑗𝑗) = {1, if C1 (i, j) = C2 (i, j)
+0, 𝑂𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒
+The Peak Signal to Noise Ratio (PSNR) is expressed as follows
+(27)
+
+𝑃𝑆𝑁𝑅 = 10 × 𝑙𝑜𝑔
+[	𝑀 × 𝑁 × 2552
+]	(28)
+
+10	𝑀
+𝑚=1
+𝑁
+𝑛=1
+|(𝑓 (𝑚,𝑛)− 𝑓𝑑(𝑚,𝑛))|2
+
+Where	f (m,n) = Original image and	f d (m,n)= Decrypted image
+The information entropy is a measure of uncertainty in an image, closer the value to 8 for a gray scale image indicates the proficiency of the encryption model. The Information Entropy (IE) is expressed as follows
+2𝑗𝑗 − 1
+
+𝐼𝐸 =
+∑
+𝑖 = 0
+𝑃 (𝑆𝑖). log
+1
+2 𝑝(𝑆𝑖)
+(29)
+
+Where	𝑝(𝑆𝑖) = Probability of the symbol Si
+The figure 1 and 2 depicts the outputs corresponding to the input images (D1, D2, D3 and D4).
+
+Fig. 1. (a,d) Input DICOM medical images (D1 and D2), (b,e) Encrypted medical images, (c,f) Decrypted medical images
+
+
+
+
+Fig. 2. (a,d) Input DICOM medical images (D3 and D4), (b,d) Encrypted medical images, (c,f) Decrypted medical images
+
+Figure 3 depicts the histogram of the input image (D1) and the corresponding encrypted image. The flat histogram of the encrypted images reveals the proficiency of the encryption approach.
+
+
+Fig. 3. Histogram of the input and encrypted image corresponding to D1
+
+The table 1, 2 and 3 below depicts the performance metrics values corresponding to the encrypted image with respect to the input images.
+Table 1. HD, IH, CC and DI values corresponding to the encryption model
+
+
+
+The correlation plot corresponding to the input image D1 is depicted above in fig 4. The negative and low correlation values indicates the robustness of the encryption model.
+
+
+Fig. 4. Correlation plot corresponding to the input and encrypted image corresponding to the D1
+
+The table 2 below depicts the UACI, NPCR and entropy values of proposed hybrid encryption model corresponding to the input DICOM images.
+
+Table 2. UACI, NPCR and Entropy values corresponding to the encryption model
+
+
+The table 3 below depicts the PSNR and MSE values of proposed hybrid encryption model corresponding to the input DICOM images.
+
+Table 3. PSNR and MSE values corresponding to encryption model estimated between input and decrypted image
+
+
+The horizontal correlation (HC), vertical correlation (VC) and diagonal correlation (DC) values are represented in table 4.
+
+
+
+Table 4. Correlation values corresponding to the input and encrypted images
+
+
+The performance metrics evaluation reveals the proficiency of the encryption model for secure data transfer in health care sector. The proposed algorithm was compared with the existing works in terms of entropy and the details are depicted in table 5. The entropy of proposed hybrid encryption was found to be in par with the existing approaches.
+
+Table 5: Comparison of proposed hybrid encryption model with existing approaches in terms of entropy
+
+
+The PSNR values comparison with the existing works are depicted in table 6.
+Table 6: Comparison of proposed hybrid encryption model with existing approaches in terms of PSNR values
+
+
+
+Reference details of encryption model
+PSNR values
+
+[21] Lena	39.51
+[21] Ultrasound	39.54
+[21] MRI	39.75
+
+[21] Endoscopy
+[22] Medical Image
+Proposed hybrid encryption model
+39.67
+39.51
+73.47
+
+
+
+The PSNR value of the proposed hybrid encryption model was found to be high, when compared with the existing approaches. The PSNR value reflects the quality of the decrypted image and higher value favors the precise diagnosis in the health care sector.
+
+Conclusion
+
+This research work proposes 2D hybrid encryption model for ensuring security of medical images during transmission through cloud network. Performance validation by the metrics reveals the proficiency of encryption model there by ensuring privacy. The proposed hybrid encryption model was compared with the existing approaches, a mean PSNR value of 73.475 and mean entropy value of 7.99. Security being an important aspect in the today’s technology world, medical images should be protected for safeguarding the patient’s details as per council of medical ethics. The outcome of this research work caters the needs of researchers working on medical image encryption for
+
+
+teleradiology application. The future work will be focusing on the compression with encryption for secure and fast data transfer through cloud network.
+
+Acknowledgements
+
+The authors would like to acknowledge the support from the Schmitt Center for Biomedical Instrumentation of Amal Jyothi College of Engineering and LUCMRC, Kuttikkanam for supporting this research work. The authors would also like to acknowledge the support from Metro Scans and Research Laboratory, Trivandrum in providing the real time medical images.
+
+References
+
+Al-Hazaimeh, O. M., Al-Jamal, M. F., Alhindawi, N., & Omari, A. (2019). Image encryption algorithm based on Lorenz chaotic map with dynamic secret keys. Neural Computing and Applications, 31(7), 2395–2405.
+Anees, A. (2015). An image encryption scheme based on lorenz system for low profile applications. 3D Research, 6(3), 1–10.
+Kaur, M., & Kumar, V. (2018). Adaptive differential evolution-based lorenz chaotic system for image encryption. Arabian Journal for Science and Engineering, 43(12), 8127–8144.
+Khan, F. A., Ahmed, J., Khan, J. S., Ahmad, J., & Khan, M. A. (2017). A novel image encryption based on Lorenz equation, Gingerbreadman chaotic map and S 8 permutation. Journal of Intelligent & Fuzzy Systems, 33(6), 3753–3765.
+Kumar, V., & Girdhar, A. (2021). A 2D logistic map and Lorenz-Rossler chaotic system based RGB image encryption approach. Multimedia Tools and Applications, 80(3), 3749–3773.
+Malik, D. S., & Shah, T. (2020). Color multiple image encryption scheme based on 3D-chaotic maps. Mathematics and Computers in Simulation, 178, 646–666.
+Masood, F., Ahmad, J., Shah, S. A., Jamal, S. S., & Hussain, I. (2020). A novel hybrid secure image encryption based on julia set of fractals and 3D Lorenz chaotic map. Entropy, 22(3), 274.
+Zhang, J. (2015). An image encryption scheme based on cat map and hyperchaotic lorenz system. 2015 IEEE International Conference on Computational Intelligence & Communication Technology, 78–82. Al-Hazaimeh, O. M., Al-Jamal, M. F., Alhindawi, N., & Omari, A. (2019). Image encryption algorithm based on Lorenz chaotic map with dynamic secret keys. Neural Computing and Applications, 31(7), 2395–2405.
+Parameshachari, B. D., & Panduranga, H. T. (2022). Medical image encryption using SCAN technique and chaotic tent map system. In Recent Advances in Artificial Intelligence and Data Engineering (pp. 181-193). Springer, Singapore.
+Rashmi, P., Supriya, M. C., & Hua, Q. (2022). Enhanced Lorenz-Chaotic Encryption Method for Partial Medical Image Encryption and Data Hiding in Big Data Healthcare. Security and Communication Networks.
+Alqahtani, F., Amoon, M., & El-Shafai, W. (2022). A Fractional Fourier Based Medical Image Authentication Approach. CMC-COMPUTERS MATERIALS & CONTINUA, 70(2), 3133-3150.
+Kiran, P., & Parameshachari, B. D. (2022). Resource Optimized Selective Image Encryption of Medical Images Using Multiple Chaotic Systems. Microprocessors and Microsystems, 91, 104546.
+Parameshachari BD, Panduranga HT, de Prado RP. Partial image encryption of medical images based on various permutation techniques.
+InComputer Vision and Recognition Systems 2022 (pp. 223-238). Apple Academic Press.
+Magdy, M., Hosny, K. M., Ghali, N. I., & Ghoniemy, S. (2022). Security of medical images for telemedicine: a systematic review. Multimedia Tools and Applications, 1-45.
+Amine, K., Fares, K., Redouane, K. M., & Salah, E. (2022). Medical image watermarking for telemedicine application security. Journal of Circuits, Systems and Computers, 31(05), 2250097.
+Kaur, M., Singh, S., & Kaur, M. (2021). Computational image encryption techniques: a comprehensive review. Mathematical Problems in Engineering, 2021.
+Malik, A., Gupta, S., & Dhall, S. (2020). Analysis of traditional and modern image encryption algorithms under realistic ambience. Multimedia Tools and Applications, 79(37), 27941-27993.
+Dridi, M., Bouallegue, B., Hajjaji, M. A., & Mtibaa, A. (2016). An enhancement crypto-compression scheme for image based on chaotic system. International Journal of Applied Engineering Research, 11(7), 4718-4725.
+Tsafack, N., Kengne, J., Abd-El-Atty, B., Iliyasu, A. M., Hirota, K., & Abd EL-Latif, A. A. (2020). Design and implementation of a simple dynamical 4-D chaotic circuit with applications in image encryption. Information Sciences, 515, 191-217.
+Zhang, Y. (2020). The fast image encryption algorithm based on lifting scheme and chaos. Information sciences, 520, 177-194.
+Gafsi, M., Abbassi, N., Hajjaji, M. A., Malek, J., & Mtibaa, A. (2020). Improved chaos-based cryptosystem for medical image encryption and decryption. Scientific Programming, 2020.
+Rajendran, S., & Doraipandian, M. (2021). Chaos based secure medical image transmission model for IoT-powered healthcare systems. In IOP Conference Series: Materials Science and Engineering (Vol. 1022, No. 1, p. 012106). IOP Publishing.
+
+--- TABLE 1 ---
+Image details | Histogram deviation | Irregular Histogram | Correlation Coefficient | Deviation from Identity
+D1 | 1.0060 | 0.02927 | -0.0025 | 0.0292
+D2 | 1.0059 | 0.02762 | -0.0039 | 0.0276
+D3 | 1.0060 | 0.02809 | -0.0019 | 0.0280
+D4 | 1.0059 | 0.02807 | -0.0061 | 0.0280
+
+--- TABLE 2 ---
+Image details | UACI | NPCR | Entropy
+D1 | 25.33 | 99.99 | 7.991
+D2 | 24.15 | 99.99 | 7.991
+D3 | 26.34 | 99.99 | 7.991
+D4 | 28.32 | 99.99 | 7.991
+
+--- TABLE 3 ---
+Image details | PSNR | MSE
+D1 | 54.18 | 0.2480
+D2 | 68.16 | 0.0099
+D3 | 83.23 | 0.0003
+D4 | 88.33 | 0.0009
+
+--- TABLE 4 ---
+Image Details | [ HC , VC , DC]
+D1 | [0.9708, 0.9505, 0.9533], [0.0374,0.0007, -0.0377]
+D2 | [0.9829, 0.9549, 0.9412], [0.0038, 0.0427, -0.0003]
+D3 | [0.9837, 0.93383, 0.9493], [-0.0161, -0.0488, 0.0340]
+D4 | [0.9781, 0.9557, 0.9323], [-0.0455,0.0109,0.0228]
+
+--- TABLE 5 ---
+Reference details of encryption model | Entropy
+[18] | 7.9995
+[19] | 7.9993
+[20] | 7.9995
+[21] | 7.9999
+Proposed hybrid encryption model | 7.9993

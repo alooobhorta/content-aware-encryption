@@ -1,0 +1,71 @@
+﻿================================================================================
+CHAPTER 5: COMPREHENSIVE TEST SUITE FOR MEDICAL IMAGE ENCRYPTION
+================================================================================
+Executable: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\build\Release\medical_crypto.exe
+Output directory: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\chapter5_test_results
+Key: MySecretMasterKey123
+
+Found 11 representative DICOM files:
+  Anonymized1/MG000000.dcm: MG 2396x3062 (12-bit)
+  Anonymized1/US000000.dcm: US 499x422 (8-bit)
+  Anonymized2/MG000000.dcm: MG 1916x2294 (12-bit)
+  Anonymized3/MG000000.dcm: MG 2396x3062 (12-bit)
+  Anonymized3/US000000.dcm: US 568x417 (8-bit)
+  Anonymized4/MG000000.dcm: MG 1916x2294 (12-bit)
+  Anonymized4/US000000.dcm: US 490x419 (8-bit)
+  Anonymized5/MG000000.dcm: MG 3528x4784 (12-bit)
+  Anonymized5/US000000.dcm: US 577x432 (8-bit)
+  Anonymized6/MR000000.dcm: MR 352x352 (12-bit)
+  Anonymized6/US000000.dcm: US 588x450 (8-bit)
+
+================================================================================
+TEST 1: ENCRYPTION/DECRYPTION CORRECTNESS
+================================================================================
+  Anonymized1/MG000000.dcm: MG 2396x3062 (12-bit) -> PERFECT
+  FAIL: Encryption failed for Anonymized1/US000000.dcm: E: unsupported value for 'PhotometricInterpretation' (RGB)
+Error: DCMTK could not load DICOM image: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\src\Anonymized1\US000000.dcm
+
+
+  Anonymized2/MG000000.dcm: MG 1916x2294 (12-bit) -> PERFECT
+  Anonymized3/MG000000.dcm: MG 2396x3062 (12-bit) -> PERFECT
+  FAIL: Encryption failed for Anonymized3/US000000.dcm: E: unsupported value for 'PhotometricInterpretation' (RGB)
+python : Traceback (most recent call last):
+At line:1 char:1
++ python run_chapter5_tests.py 2>&1 | Out-File -Encoding utf8 chapter5_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: DCMTK could not load DICOM image: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\src\Anonymized3\US000000.dcm
+
+
+  Anonymized4/MG000000.dcm: MG 1916x2294 (12-bit) -> PERFECT
+  FAIL: Encryption failed for Anonymized4/US000000.dcm: E: unsupported value for 'PhotometricInterpretation' (RGB)
+Error: DCMTK could not load DICOM image: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\src\Anonymized4\US000000.dcm
+
+
+  Anonymized5/MG000000.dcm: MG 3528x4784 (12-bit) -> PERFECT
+  FAIL: Encryption failed for Anonymized5/US000000.dcm: E: unsupported value for 'PhotometricInterpretation' (RGB)
+Error: DCMTK could not load DICOM image: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\src\Anonymized5\US000000.dcm
+
+
+  Anonymized6/MR000000.dcm: MR 352x352 (12-bit) -> PERFECT
+  FAIL: Encryption failed for Anonymized6/US000000.dcm: E: unsupported value for 'PhotometricInterpretation' (RGB)
+Error: DCMTK could not load DICOM image: C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\src\Anonymized6\US000000.dcm
+
+
+
+================================================================================
+TEST 2: HISTOGRAM ANALYSIS
+================================================================================
+  File "C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\run_chapter5_tests.py", line 911, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\run_chapter5_tests.py", line 890, in main
+    all_results["histogram"] = test_histogram_analysis(dicom_files)
+                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\acin\Documents\Crypto\medical_image_crypto_cpp\run_chapter5_tests.py", line 434, in 
+test_histogram_analysis
+    print(f"  {label}: Orig Entropy={orig_entropy:.4f}, Enc Entropy={enc_entropy:.4f if enc_entropy else 'N/A'}")
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid format specifier '.4f if enc_entropy else 'N/A'' for object of type 'float'

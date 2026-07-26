@@ -1,0 +1,114 @@
+{
+  "npcr_uaci_complete": [
+    {
+      "Image": "Anonymized1/MG000000.dcm",
+      "Modality": "MG",
+      "Dimensions": "2396x3062",
+      "NPCR_%": 98.944,
+      "UACI_%": 35.122,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    },
+    {
+      "Image": "Anonymized2/MG000000.dcm",
+      "Modality": "MG",
+      "Dimensions": "1916x2294",
+      "NPCR_%": 100.0,
+      "UACI_%": 48.3062,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    },
+    {
+      "Image": "Anonymized3/MG000000.dcm",
+      "Modality": "MG",
+      "Dimensions": "2396x3062",
+      "NPCR_%": 99.1949,
+      "UACI_%": 34.6769,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    },
+    {
+      "Image": "Anonymized4/MG000000.dcm",
+      "Modality": "MG",
+      "Dimensions": "1916x2294",
+      "NPCR_%": 99.1385,
+      "UACI_%": 34.7113,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    },
+    {
+      "Image": "Anonymized5/MG000000.dcm",
+      "Modality": "MG",
+      "Dimensions": "3528x4784",
+      "NPCR_%": 99.2398,
+      "UACI_%": 34.5959,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    },
+    {
+      "Image": "Anonymized6/MR000000.dcm",
+      "Modality": "MR",
+      "Dimensions": "352x352",
+      "NPCR_%": 99.2631,
+      "UACI_%": 34.2419,
+      "NPCR_Ideal": 99.6094,
+      "UACI_Ideal": 33.4635,
+      "Note": "Same key, different nonces (built-in randomness)"
+    }
+  ],
+  "key_sensitivity_complete": [
+    {
+      "Image": "Anonymized1/MG000000.dcm",
+      "Modality": "MG",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    },
+    {
+      "Image": "Anonymized2/MG000000.dcm",
+      "Modality": "MG",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    },
+    {
+      "Image": "Anonymized3/MG000000.dcm",
+      "Modality": "MG",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    },
+    {
+      "Image": "Anonymized4/MG000000.dcm",
+      "Modality": "MG",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    },
+    {
+      "Image": "Anonymized5/MG000000.dcm",
+      "Modality": "MG",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    },
+    {
+      "Image": "Anonymized6/MR000000.dcm",
+      "Modality": "MR",
+      "CorrectKey_Decrypts": true,
+      "WrongKey_Fails": true,
+      "WrongKey_Error": "Error: AES-GCM authentication failed! The ciphertext has been tampered with, corrupted, or the wrong",
+      "KeySensitivity": "PASS"
+    }
+  ]
+}

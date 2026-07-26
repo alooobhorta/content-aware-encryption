@@ -1,0 +1,827 @@
+
+
+
+Qilu University of Technology (Shandong Academy of Sciences)
+
+Qilu University of Technology (Shandong Academy of Sciences)
+
+Qilu University of Technology (Shandong Academy of Sciences) Qilu University of Technology (Shandong Academy of Sciences)
+
+
+ Chaotic sequences, Image encryption, Compressive sensing, Image steganography, P-tensor product
+ January 30th, 2024
+
+ https://doi.org/10.21203/rs.3.rs-3891396/v1
+
+ This work is licensed under a Creative Commons Attribution 4.0 International License. Read Full License
+ No competing interests reported.
+
+
+A secure multi-party hybrid encryption sharing scheme with a new 2D sine-cosine chaotic system and compressed sensing
+Fengying Ma1, Liming Wu1, Yunxiao Ye1, Fangfang Zhang1*𝛙
+1*School of Information and Automation Engineering, Qilu University of Technology (Shandong Academy of Sciences), Jinan, 250353, Shandong, China.
+
+*Corresponding author(s). E-mail(s): zhff4u@163.com;
+Contributing authors: mafengy@163.com; wuwliming@163.com; wy15105700283@163.com;
+†These authors contributed equally to this work.
+
+Abstract
+To address the security and fraud issues associated with transmitting sensitive plaintext image data over public channels, a secure multi-party hybrid encryption-sharing scheme, which integrates the 2D sine-cosine (2D-SC) chaotic system and P-tensor product compressed sensing (PTP-CS), is proposed. Firstly, the 2D-SC chaotic system is presented, and its state variables and performance are thoroughly analyzed. Secondly, by combining the 2D-SC chaotic system with the Logistic chaotic system, a sensing matrix and keystream are constructed. Under the control of the keystream, sparse processing, position permutation, compressed sensing, and bidirectional diffusion are applied to the plaintext image, generating a secret image and effectively reducing the correlation between pixels. Subsequently, the secret image is embedded into a non-sensitive carrier image using image steganography, creating a cipher image that provides dual protection for both the content and visual aspects of sensitive plaintext data. Finally, the cipher image is segmented into N shadow images and transmitted to N recipients through a public channel. Only when at least r recipients (r represents the minimum number of shares required for the reconstruction of the image, r < N ) decide to initiate the image recovery process, the image can be successfully restored. The experimental findings validate that the proposed encryption scheme guarantees the secure recovery of sensitive data while resisting various common attacks, and exhibits strong visual security and compression performance.
+Keywords: Chaotic sequences, Image encryption, Compressive sensing, Image steganography, P-tensor product
+
+
+
+Introduction
+In the contemporary digital age, our dependence on extensive digital information transmission and storage is gradually deepening. Digital images, serving as vital conduits of information, have found widespread applications in industries ranging from banking to healthcare and technology. Nevertheless, as technology advances at a
+rapid pace, digital images encounter a spectrum of potential security risks, encompassing eavesdropping, tampering, unauthorized usage and forgery[1]. This escalation in security concerns underscores the pressing need to enhance the security of digital images. Consequently, digital image encryption technology has swiftly gained prominence, emerging as a focal point for the effective
+
+protection of sensitive image data in the realm of information security.
+Chaotic signals have rapidly gained prominence in the field of information security due to their exceptional ergodicity, unpredictability and high sensitivity to initial values and system parameters[2, 3]. Initially, simple chaotic systems such as one-dimensional chaotic maps were widely introduced and applied[4, 5]. However, one-dimensional chaotic maps face challenges related to insufficient key space, making them susceptible to the known/chosen plaintext attacks and brute force threats[6]. Over the past few years, chaotic systems have expanded from low to high dimensions, consistently shaping or improving their performance. This evolution has led to the emergence of various high-performance image encryption technologies based on chaos[7, 8]. Ref. [7] introduced a novel image authentication scheme employing a Cell Neural Network based on hyper-chaotic characteristics. In Ref. [9], coupled two-dimensional piecewise nonlinear chaotic maps were introduced to replace traditional one-dimensional chaotic systems, resulting in a new cryptographic system. Ref. [10] proposed an image encryption system that integrates compression techniques. The original image undergoes confusion through a two-dimensional hyper-chaotic system, and the Chinese Remainder Theorem is introduced for the synchronized confusion and compression of disordered images.
+However, the above method has the problems
+of large data storage and slow transmission speed. In order to harmonize the convenience and security of data storage and transmission, the theory of compressed sensing (CS) has also been introduced into the field of image security[11, 12]. According to the theory of compressed sensing, under specific conditions, it is possible to sample a signal at a much lower frequency than the Nyquist-Shannon sampling theorem prescribes for a certain frequency, and accurate signal recovery can be ensured through specific algorithms, providing computational security and confidentiality[13, 14]. There are two types of measurement matrix types available in compressed sensing: one involves transmitting the entire measurement matrix as the key, requiring a significant amount of space; the other generates the measurement matrix through chaotic mapping, which is more suitable for image encryption. Obviously,
+the latter can significantly reduce the key space required to recover the original image[15]. Ref.
+[16] proposed a hybrid algorithm for image compression and encryption. This algorithm controls the measurement matrix using keys generated by two chaotic mappings, achieving simultaneous image compression and encryption. On the other hand, Ref. [17] explored an effective image compression and encryption algorithm based on chaotic systems and compressed sensing, aiming to reduce the correlation between encrypted image pixels. In Ref. [18], an image encryption model based on the Semi-Tensor Product Compressive Sensing (STP-CS) theory successfully resolved the conflict between high-dimensional signals and low-dimensional measurement matrices, further improving data sampling rates while ensuring security.
+However, the aforementioned methods share a
+common drawback: the transmission of images by a single entity over a public channel, making them vulnerable to threats from attackers. During the image transmission process, if the image is lost or damaged, the loss or damage of the image renders the recipient incapable of receiving or recovering image, resulting in complete information loss. Given the security and fraud issues associated with plaintext image data in the current public channel, we propose a new secure multi-party hybrid encryption sharing scheme with a new sine-cosine chaotic systems and compressed sensing. The main contributions of this paper are as follows:
+A novel two-dimensional cosine chaotic system is designed, and the state and performance of this chaotic system are analyzed.
+A secure multi-party hybrid encryption sharing scheme with the compressed sensing and 2D sine-cosine chaotic systems is proposed. This encryption scheme not only provides dual protection for the content and visual aspects of plaintext images but also effectively prevents fraudulent behavior by individual recipients. In cases where some recipients engage in cheating, other recipients can still obtain the genuine image, enhancing the overall security of the scheme during transmission and recovery processes.
+By integrating P-tensor product (PTP) and CS, the scheme efficiently decreases the size
+
+of the measurement matrix, easing storage constraints and leading to substantial savings in
+that is,
+
+x = Ψs	(2)
+
+storage space.
+The subsequent sections of this paper are organized as follows: Section 2 provides foundational knowledge on compressed sensing, P-tensor product compressed sensing (PTP-CS), secret image sharing, and Logistic chaotic system. Section 3 introduces 2D-SC chaotic system in detail and analyzes its chaotic characteristics. Section 4 delves into the encryption method structure of the proposed scheme and provide a brief overview of the corresponding decryption process. Section 5 presents and analyze experimental simulations of the proposed encryption scheme. Finally, Section 6 provides a summary of the entire paper.
+
+Fundamental knowledge
+This section will provide an introduction to essential concepts required for the scheme, encompassing compressed sensing, P-tensor product CS, secret image sharing, and the Logistic chaotic system.
+
+Compressive Sensing
+The CS was initially introduced and formally applied to the field of signal processing in 2006[19]. At a sampling rate significantly below that required by traditional sampling theory (Nyquist theorem), compressed sensing permits the retrieval of partial signal information through random sampling, followed by high-quality signal reconstruction using nonlinear algorithms[20, 21]. From a mathematical perspective, the sampling procedure of CS fundamentally entails compressing an original n-dimensional vector into a
+where the original signal s Rn is not sparse, and the matrix Ψ Rn×n represents the sparse basis. Clearly, when x is in the time or space domain and s in the Ψ domain, x and s can equivalently represent the signal[13]. The signal x is k-sparse,
+indicating there are k nonzero rows in s (k  n).
+Combining (1) and (2), we obtain
+
+y = Φx = ΦΨs = Θs	(3)
+where Θ = ΨΦ Rm×n is denoted as the sensing matrix, presenting an underdetermined problem when transitioning from high to low dimensions.
+Moreover, for successful reconstruction of the k-sparse signal x in CS, the relationship among m, n, and k-order must satisfy m  k log(n/k) [22]. Additionally, the CS measurement matrix Φ needs to adhere to the k-order restricted isometry property (RIP)[23, 24] by δΦ , i.e.,
+(1 − δΦ)∥x∥2 ≤ ∥Φx∥2 ≤ (1 + δΦ)∥x∥2   (4)
+
+Φ
+k
+In theory, the RIP condition provides perfect
+conditions for solutions in CS. However, in practice, rigorously proving the RIP condition is often quite challenging. Therefore, to overcome this limitation, additional properties of the measurement matrix Φ are introduced. In Ref.[21], it proved that, in order to achieve an exact approximation of the k-sparse signal x, the spark of the measurement matrix Φ must exceed 2k. Another important property is the coherence[25]. The coherence coefficient µ(Φ) of the matrix Φ is denoted as
+
+m-dimensional vector, represented as follows
+µ(Φ) =	max
+ ♣⟨ϑi, ϑj⟩♣ 
+(5)
+
+
+y = Φx	(1)
+
+where the measurement matrix is denoted as Φ Rm×n(m		n), the measurement value is symbolized as y	Rm, x	Rn represents a sparse vector, and the data compression ratio is CR = m . In
+practice, the original signal may not always satisfy the sparsity requirements. Thus, the transformation of the original signal s into a sparse vector x is achieved through a specific basic transformation,
+1≤i̸=j≤n ∥ϑi∥2 ∥ϑj ∥2
+
+where ϑi is the column of Φ. The coherence value µ is employed to gauge the similarity between two column vectors. When µ is large, there is a notable degree of similarity between at least two column vectors. On the contrary, when µ is small, the column vectors are nearly orthogonal.
+Besides, the underdetermined problem of reconstructing the k-sparse original signal x from the measurement values y can be reformulated as the search for the minimum ℓ1 norm when Φ satisfies the RIP:
+
+
+x′ = arg min ∥x∥1 s.t. y = Φx  (6) where x 1 represents the ℓ1 norm of the sparse vector x, x′ denotes the estimate of the sparse vector x.
+This issue is reformulated as tackling a convex optimization problem. By substituting the optimal solution for sparse coefficients into the original sparse basis Ψ through an inverse trans-
+formation, the reconstructed signal s′ = Ψ−1x′ is obtained, with s′ representing the optimal solution.
+
+P-Tensor Product Compressive Sensing
+The mathematical model of PTP is an enhanced version of the semi-tensor product. Ref. [26] successfully applyed PTP to CS theory and introduced PTP-CS.
+The mathematical expression for PTP-CS is:
+
+y = Φ ⋉ x = (Φ ⊗ P )(x ⊗ P )	(7)
+where Φ ∈ Rp×q is specified as the measurement matrix, x ∈ Rt is a k-sparse signal, the measurement value is identified by y ∈ R q , and P1 ∈
+well in traditional CS and STP-CS, their performance is relatively subpar when applied to PTP-CS in terms of reconstruction quality and stability. To address this, the iteratively reweighted least squares (IRLS) algorithm is introduced to improve the reconstruction performance of PTP-CS[31].
+Furthermore, in PTP-CS, the matrix Φ no longer needs to have matching dimensions with the signal x, through clever design of the matrix P , PTP-CS strengthens the matrix complexity, boosting resistance against attacks and ensuring robust security for both the key and the overall system.
+
+Secret Image Sharing
+Secret Image Sharing is a technique that combines information hiding and image encryption[32]. As shown in the Fig. 1, it is a method for preserving image privacy that employs specific algorithm to divide the original image into N shadow images. These images can be distributed to dif-
+nels, and the reconstruction of the original image requires a minimum of r shadow images. The plaintext image utilizes a key-generated substitution sequence for pixel replacement in the
+
+R u × u
+and P
+u × u
+are any invertible gener-
+
+q  q	2	t	t
+
+
+alized permutation matrices. Besides, ⋉ indicates the symbol for the P-tensor product operation, represents the Kronecker product[27] and u(u	t) is the least common multiple of q and t.
+For simplicity, we assume that there is a factor q in t, i.e., u = t. Consequently, Eq.(7) can be formulated as:
+shadow images. Afterward, it is segmented into N sections, each comprising r pixels, ensuring that each pixel is uniquely assigned to a particular segment. Define an r 1 polynomial for each segment
+qj(x) = (a0 + a1x + · · · + ar−1xr−1)  mod p (9)
+
+
+
+y = Φ ⋉ x = (Φ ⊗ P )x	(8)
+where P R t × t represents an invertible matrix. According to the Eq.(8), it is evident that if P is the identity matrix, the PTP-CS process becomes semi-tensor product CS (STP-CS), and furthermore, when t = q = u, the process reverts to traditional CS[28].
+The reconstruction of PTP-CS can be accomplished using the same approach as traditional CS, namely solving Eq.(6). In addition, despite the effectiveness of traditional greedy algorithms, such as iterative hard thresholding (IHT)[29] and orthogonal matching pursuit (OMP)[30], perform
+where a1, a2,	, ar−1 are random constants, a0
+represents the pixel of the segment, p corresponds
+to the prime number nearest to 255.
+Afterward, compute all output pixels qj(1), qj(2), . . . , qj(n) for each segment to N shadow images. During the recovery phase, if there are at least r shadow images, a pixel value that has not been used before is selected from each of the r shadow images. These r pixel values are then utilized to calculate the corresponding coefficients through Lagrange interpolation poly-
+nomials. Coefficients a0, a1, , ar−1 can be then determined by using Lagrange interpolation and
+unused pixels that can be obtained from each
+
+
+
+Fig. 1: The diagram of secret image sharing
+
+
+shadow image. Ultimately, an inverse permutation operation is applied to the substituted image, resulting in the original plaintext image[32, 33].
+
+Logistic chaotic system
+The Logistic chaotic system[34] is a famous and simple one-dimensional nonlinear dynamical system, expressed mathematically as:
+
+Xn+1 = r · Xn · (1 − Xn)	(10)
+
+where Xn denotes the state at the n-th moment, and r is the parameter of the mapping. And the parameter range 3.56995 < r < 4.0 the Logistic map exhibits chaotic behavior. For any integer n, the next state Xn+1 falls within the interval.
+
+2D sine-cosine chaotic system
+Mathematical model
+We present a novel two-dimensional sine-cosine chaotic system, described mathematically in Eq. (11):
+(a)
+
+(b)
+Fig. 2: The time domain diagram of the system
+(11) with (a) x and (b) y
+
+
+diagram of state variables in System (11) is depicted in Fig. 2. Initially, the two curves are nearly identical, but they diverge significantly after several iterations. This illustrates that the chaotic system exhibits sensitivity to initial values, a characteristic that can be utilized as a key for image encryption.
+
+3.3 Phase diagram
+
+xn+1 = sin(a × arcsin(yn)) yn+1 = cos(b × arccos(xn))
+
+(11)
+Phase diagram is a crucial tool for depicting the behavior of dynamical systems. By visualizing the trajectories of system states in the phase
+
+where a and b are system parameters, xn ∈ [0, 1] and yn ∈ [0, 1] represent the real variables.
+
+Initial value sensitivity
+Selecting two similar initial values, (0.434, 0.4645) and (0.434, 0.4646) respectively, the time domain
+space, they provide an intuitive understanding of dynamic features such as chaos, periodicity, and stability.
+Fig. 3(a) illustrates the phase portrait of system (11). Compared with the H´enon map (see Fig. 3(b)), system (11) displays significant ergodicity, where the range of x value is [−1, 1], and
+
+
+
+
+
+(a)
+
+
+(b)
+Fig. 3: Phase diagrams with (a) 2D-SC and (b)
+H´enon map
+
+
+the range of y value is [−1, 1]. Hence, the 2D-SC
+Fig. 4: Representation function f (x) signifies the solution x0 of system (11)
+
+Substituting yp into the first equation of Eq. (12), we can get
+
+xp = sin (a arcsin (cos (b arccos(xp))))	(13)
+
+It means we need to solve the function
+
+f (x) = sin (a arcsin (cos (b arccos(x))))	x = 0
+(14)
+From Fig. 4, it is evident that the 2D sine-cosine chaotic map described by Eq. (12) has an infinite number of fixed points (xp, yp). To assess the stability of the fixed points, we employ the eigenvalues of the Jacobian matrix J (see Eq.
+(15)) for analysis.
+
+chaotic system can produce more random output
+0	a cos(a arcsin(yn))
+1−y2
+
+sequences.
+J = 
+b sin(b arccos(x ))
+
+
+
+n	 (15)
+
+
+If for a given mapping, there exists a point xp such that xp+1 = f (xp) = xp, then this point xp is defined as the fixed point of the mapping
+It is well-known that 2-D maps have two eigenvalues, λ1 and λ2:
+s ab sin(b arccos(x )) cos(a arcsin(y ))
+
+xk+1 = f (xk)[35].
+Applying this definition to Eq. (11), we can
+λ1,2 = ±
+	n	n 
+(1 − x2 )(1 − y2 )
+
+obtain:
+n
+s ab sin(b arccos(xn
+n
+)) cos(a arcsin(yn))
+
+(	= ±
+± cos(a arcsin(y
+) sin(b arccos(x
+)))
+
+yp = cos(b × arccos(xp))
+= ±  ±ab
+
+(16)
+
+
+According to the stability theorem[36], we can get:
+
+	
+
+
+
+
+(a)
+
+(b)
+
+c
+Fig. 5: The time domain diagram of the system
+(11) at (a) 0 ≤ ♣ab♣ < 1, (b) ♣ab♣ = 1 and (c)
+♣ab♣ > 1
+
+
+if the squared values λ2 and λ2 of all eigen-
+(b)
+Fig. 6: Bifurcation diagram as a changes when
+b = 0.5
+
+
+(b)
+Fig. 7: Bifurcation diagram as a changes when
+b = 5
+
+
+(b)
+Fig. 8: Bifurcation diagram as a changes when
+b = 10
+
+
+The corresponding time-domain graph is shown in Fig. 5. As shown in Fig. 5, when ab < 1, System
+(11) has only one stable point (x, y) = (0, 0), and
+
+1	2	the system is in a stable state. When ♣ab♣ = 1,
+
+values of the Jacobian matrix J are strictly less
+than 1, then fixed point (xp, yp) is a stable fixed point.
+if at least one eigenvalue has an squared
+value (λ2 or λ2) strictly greater than 1, the point
+the system exhibits two stable points (x1, y1) = (0.2, 0.3) and (x2, y2) = (0.062, 0.845), indicating a periodical state. However, when ab > 1, the system no longer has stable points and enters a
+
+1	2	chaotic state.
+
+(xp, yp) is deemed an unstable fixed point.
+Therefore, λ2 = λ2 =  ab, and when 0
+ab < 1, the chaotic system tends towards stability. If ab = 1, the system displays periodic characteristics. Conversely, when ab > 1, the system (11) gradually evolves into a chaotic state.
+
+Bifurcation diagram
+The bifurcation diagram is a crucial tool for illustrating the evolution of a system from bifurcation
+
+
+ 
+(b)
+
+ 
+(c)	(d)
+Fig. 9: Lyapunov Exponent Spectrum for the 2D sine-cosine chaotic map under (a) b = 1.5, (b) b = 2, (c) b = 5 and (d) b = 10
+
+to chaos, providing insights into the behavior of the system as parameters change.
+Considering three different parameter values b = 0.5, 5, 10 and an initial value of (0.5, 0.9), the bifurcation diagrams for x and y with respect to a are plotted within the range 0 a < 10. It can been seen from Figs. 6 – 8 that the bifurcation figure of systems (11) is controlled by parameter b. As a increases, the chaotic interval of the system (11) gradually expandsand. In Fig. 6, the phenomenon of “Intermittent chaos” appears with the change of parameters a when b = 0.5. From Fig. 7 and Fig. 8, it can be observed that the bifurcation diagrams almost fill the entire space, indicating that System (11) undergoes complex chaotic dynamics. This indicates that System (11) exhibits extreme sensitivity to parameter values.
+
+Lyapunov exponents
+Lyapunov Exponents are used as a metric to quantify the sensitivity of chaotic systems to initial conditions. They describe the exponential growth rate of trajectories over time, thereby quantifying the intensity of chaotic behaviors[37]. A positive Lyapunov exponent indicates exponential growth between adjacent trajectories, while a negative Lyapunov exponent signifies exponential convergence between adjacent trajectories[38]. Chaotic systems typically exhibit positive Lyapunov exponents, indicating their extreme sensitivity to initial conditions.
+As shown in Fig. 9, taking b as 1.5, 2, 5 and 10, with a in the range [0, 10], and considering the initial values as (x0, y0) = (0.9, 0.6), we calculated the Lyapunov exponents for each parameter
+a. With the increase of the parameter a, the Lyapunov exponents become postive. The existence of positive Lyapunov exponents suggests the chaotic nature of system (11).
+
+
+Table 1: The P value of NIST statistical test suit.
+
+
+
+NIST randomness test analysis
+When conducting performance tests on the proposed chaotic mapping algorithm, we utilized the NIST SP800-22 test suite[39]. This suite comprises 15 distinct tests, with the results of each
+
+
+Fig. 10: Flowchart of the encryption phase.
+
+
+test falling within the [0,1] range. At a given confidence level α, we only consider a test as passed when its confidence probability exceeds α. This test suite assesses the randomness level of each sequence by calculating p-values, where a p-value closer to 1 indicates a more random sequence. To investigate random sequences, we utilized the 2D-SC chaotic system to generate 1,000,000 real numbers, normalized them into binary sequences, and subjected them to evaluation using the NIST test suite. The results in Table 1 indicate that the chaotic sequences generated by the 2D-SC chaotic system successfully pass the NIST tests, demonstrating a highly random characteristic of the generated sequences. This affirms the superior chaotic performance of the 2D-SC chaotic system.
+
+The proposed scheme
+This section introduces a secure multi-party hybrid encryption and sharing scheme that combines PTP-CS with the 2D-SC chaotic system, and the schematic diagram of the proposed scheme is shown in Fig. 10. This scheme comprises three main phases:
+Firstly, the image undergoes sparsification and positional permutation through the Logistic chaotic system, then compressed encryption is performed using PTP-CS, and bidirectional diffusion is achieved through a diffusion matrix to
+get the secret image. The positional permutation matrix and the P-matrix are generated by the Logistic chaotic system, while the 2D-SC chaotic system generates the measurement matrix and diffusion matrix. The encryption keys comprise the parameter values and initial values of the chaotic systems.
+Secondly, The chosen carrier image incorporates the secret image, resulting in a cipher image that ensures visual security., resulting in a cipher image which is visual secure image. The least significant bit (LSB) technology is used to embed the secret image into the carrier image after discrete wavelet transform (DWT).
+Finally, several shadow images are generated from the cipher image through secret image sharing, and then are distributed to participants through public channels.
+The detailed technical aspects of the presented encryption algorithm are outlined below:
+Compression and encryption stage
+In this section, the sender generates the secret image through the process of discretization, com-pression,encryption and bidirectional diffusion of the plaintext image. The detailed steps of this procedure are explained.
+
+Step 1: Assume the size of original image P1 is N N . P1 undergoes a sparsification, for instance, through method like DWT or discrete cosine transform (DCT), resulting in a sparse image P2 with identical dimensions. To increase the sparsity of the sparse image P2 and enhance the visual quality of the reconstructed image, thresholding and position scrambling are applied. The resulting scrambling image is denoted as P3. The details of constructing the scrambling matrix MS are described in Algorithm 1.
+
+Algorithm 1 The generation of Scrambling Matrix MS	
+Input: The initial parameters X(0), r, the random integer H.
+Algorithm 3, respectively.
+
+W (i) = 1 − Xe(i) − Ye(i)  i = 1, 2, 3, · · · , M × N
+
+
+Step 3: Quantize the values of the compressed
+
+Algorithm 2 The generation of Measurement Matrix Φ Generation	
+Input: W , p, q
+Output: The measurement matrix Φ.
+1: Φ	0
+2: for i = 1 to p do
+3:	for j = 1 to q do
+4:	ϕij = W ((i	1) q + j)
+5:	end for
+6: end for
+2
+
+1: Initialize X(0) and r
+2:	X  H+N ×N	0
+3: for n = 1 to H + N	N do
+4:	X(n + 1) = r  X(n)  (1	X(n))
+5: end for
+6: The output sequence of the Logistic chaotic system X	discards the first H elements, and get the remaining elements of the output sequence ¶X♢	(¶X♢   ).
+Return: the measurement matrix Φ.
+
+
+
+
+Algorithm 3 The generation of Matrix P
+
+
+Input: X(0), r, H and N .
+Output: The matrix P .
+1: Initialize X(0) and r
+H+N ×N
+
+i=H+1
+i=1
+2: ¶X♢i=1	→ 0, P → 0
+
+A chaos matrix X ∈ RN×N is constructed
+3: for n = 1 to H + N × N do
+
+from these retained values.
+7: The matrix X is sorted row-wise, and the index sequence after sorting is retained, generating the scrambling matrix MS.
+Return: The scrambling matrix MS
+4:	X(n + 1) = r  X(n)  (1	X(n))
+5: end for
+6: Discard the first H elements of the output sequence produecd by the Logistic chaotic
+H+ N × N
+
+q
+system ¶X♢i=1	and get the remaining
+
+H+ N × N
+N × N
+
+q	q	q	q
+¶X♢i=H+1	(¶X♢i=1	).
+
+Step 2: In accordance with Section 3.1, the
+2D-SC chaotic system generates pseudorandom sequence Xe, Ye, and further processing is performed on this sequence according to Eq. (17). Following that, the chaotic sampling sequenc W is reshaped into a two-dimensional matrix yielding
+the measurement matrix Φ   Rp×q. Afterward,
+a matrix P  R N × N is generated using the Logistic chaotic system. According to the PTP-CS method introduced in Section 2.2, the measurement matrix Φ and the P -matrix are applied to
+scrambling image P3, resulting in the compressed image P4 RM×N (M = p N ). The specific processes for generating the measurement matrix Φ and the P -matrix are outlined in Algorithm 2 and
+7: for i = 1 to N do
+8:	for j = 1 to N do
+9:	if i = j then
+N
+
+q
+11:	else
+12:	pij = 0
+13:	end if
+14:	end for
+15: end for
+Return: The matrix P
+
+
+
+image P4 to ensure that the matrix elements are constrained within the range [0, 255]. The quantified image P5 is obtained using the formula P5 = floor[255 ×	] , where the Pixmax
+
+is the maximum value of P4, Pixmin is the minimum value of P4, and floor[ ] denotes the largest integer not exceeding 255.
+
+
+Step 1: Assume the Pci is an N N grayscale image. After undergoing DWT, it produces a low-frequency coefficient matrix LL and three high-frequency coefficient matrices LH, HL and HH. Each of these matrices has a size of N × N , where
+
+sion	 Input: Diffusion key a0 and a1, chaotic se quence W , and quantified image P5
+Output: Secret image P7
+1: Initialize P5 , a0 and a1
+2: P 1 → a1 ⊕ P 1 ⊕ W 1
+N represents the size of the carrier image.
+Step 2: Embed P7 into the high-frequency coefficient matrices LH, HL and HH as outlined in Algorithm 5.
+Step 3: Apply Inverse DWT (IDWT) to the coefficient matrices LL ,ELH, EHL and EHH to
+get the cipher image P .
+
+3: for i = 2 to N do
+4:	Pi → Pi−1 ⊕ Pi ⊕ Wi
+
+6	6	5
+5: end for
+6: P 1 → a2 ⊕ PN ⊕ WN
+7: for j = 1 to N − 1 do
+8:	PN −j → PN −j+1 ⊕ PN −i ⊕ WN −i
+
+
+Algorithm 5 The process of embedding images
+
+Input: P , LH, HL and HH.
+Output: ELH, EHL and EHH
+1: Reshape the 2D matrices P , LH, HL and
+
+7	7	6
+9: end for
+Return: Secret image P7
+
+
+Step 4: As the compressed sensing model is fundamentally a linear mapping, it is challenging to withstand the chosen plaintext attacks[40]. Thus, image diffusion operations can be utilized to amplify variations in the ciphertext corresponding to minor differences in the plaintext, thereby improving the system’s resistance against the chosen plaintext attacks and bolstering security.
+Initially, with the given initial state, the 2D-SC chaotic system is iterated several times to generate two chaotic sequences, Xe and Ye. The target sequence W is then obtained based on Eq.(17). Subsequently, execute bidirectional XOR diffusion operations on the quantified image P5, as indicated in Algorithm 4, resulting in the secret image P7.
+
+Embed Image phase
+While the cipher images produced by the current image encryption algorithm may exhibit apparent pseudo-random characteristics, they remain susceptible to various threats during transmission over public networks, including interception, eavesdropping, forgery, and malicious attacks [41]. To address these vulnerabilities, the algorithm embeds the secret image P7 in the carrier image Pci to create the cipher image P8, thereby ensuring visual protection. The specific process is as
+follows:
+7
+HH into 1D vectors EP7, ELH, EHL and
+EHH.
+2: The elements in the EP7, ELH, EHL and
+EHH are all quantized into 8 bits.
+3: for i = 1 to M × N do
+4:	ELH(i)6 = EP7(i)1
+5:	EHL(i)6 = EP7(i)2
+6:	EHH(i)7 = EP7(i)3
+7:	ELH(i)7 = EP7(i)4
+8:	EHL(i)7 = EP7(i)5
+9:	EHH(i)8 = EP7(i)6
+10:	ELH(i)8 = EP7(i)7
+11:	EHL(i)8 = EP7(i)8
+12: end for
+13: Convert  the  sequences  ELH, EHL  and EHH, each containing 8-bit binary data, into their corresponding decimal representations. Return: ELH, EHL and EHH.
+
+
+
+Secret image share phase
+In this section, the specific steps for secure sharing of the cipher image P8 are outlined as follows:
+Step 1: Based on the Section 2.3, the key creates a replaced image P9 to substitute the pixels of the cipher image P8. Then get r non-shared pixels from P9 and generate N pixels for N shadow images.
+Step 2: Continue executing Step 1 until all pixels in the replacement of the cipher image P8 have been processed. Finally, N shadow images
+
+
+Fig. 11: Flowchart of the decryption phase.
+
+
+P10 are acquired and transmitted to N receivers through the public channel.
+
+Algorithm 6 The process of extracting images
+
+
+Input: ELH, EHL and EHH.
+Output: The pixel value of the secret image
+P7.
+1: Reshape the 2D matrices ELH, EHL, and EHH into 1D vectors, and quantize their elements to 8 bits.
+2: for i = 1 to M × N do
+3:	P7(i)1 = ELH(i)6
+4:	P7(i)2 = EHL(i)6
+5:	P7(i)3 = EHH(i)7
+6:	P7(i)4 = ELH(i)7
+7:	P7(i)5 = EHL(i)7
+8:	P7(i)6 = EHH(i)8
+9:	P7(i)7 = ELH(i)8
+10:	P7(i)8 = EHL(i)8
+11: end for
+12: Convert the sequences P7, each comprising 8-bit binary data, into their respective decimal representations.
+Return: The pixel value of the secret image
+P7.
+
+
+
+Decryption phase
+The decryption process corresponding to the proposed encryption scheme is illustrated in Fig.
+11. Upon obtaining the decryption key through a secure channel, the r decrypting parties can perform the following operations on the shadow images to recover the sensitive plaintext image data.
+Step 1: Extract the unused pixel values from P10 in order. Utilize Lagrange interpolation and r pixels to solve for the coefficient a0. Repeat this process until all elements in P10 are processed, and we can get a replaced image P9. Subsequently, execute the inverse permutation operation on P9 in order to obtain the cipher image P8. Step 2: Perform DWT on the cipher image P8 to acquire the coefficient matrices LL, ELH, EHL and EHH. Subsequently, extract the secret image P7 from the coefficient matrices ELH, EHL and EHH based on Algorithm 6. Restore P7 as the M N coefficient matrix.
+Step 3: Use the received decryption key, and generate multiple chaotic sequences through iterations of the Logistic chaotic system and 2D-SC chaotic system. These sequences are used to construct the cryptographic stream required for the decryption process. Under the control of the cryptographic stream, perform bidirectional inverse XOR diffusion on the secret image P7, resulting in the quantized image P5. Subsequently, inverse quantization is performed using the quantization
+Pixmax−Pixmin
+4	5	min
+yielding the compressed sparse coefficient matrix
+P4.
+
+			
+(a) Plaintext image	(b) Secret image	(c) Carrier image	(d) Cipher image
+
+
+
+(e) Shadow image	(f)  Recovered  cipher (g)  Extracted secret
+(h) Decrypt image
+
+image	image
+Fig. 12: The encryption and decryption process of “Lena” image
+
+
+(a) Plaintext image	(b) Secret image	(c) Carrier image	(d) Cipher image
+
+		
+
+(e) Shadow image	(f)  Recovered  cipher (g)  Extracted secret
+(h) Decrypt image
+
+image	image
+Fig. 13: The encryption and decryption process of “Baboon” image
+
+
+Step 4: Based on Section 2.2, the measurement matrix Φ and the matrix P are generated using their respective keys through the Algorithm 2 and Algorithm 3. Subsequently, with the aid of the IRLS algorithm, the scrambling image P3 is reconstructed from the compressed image P4.
+Step 5: The scrambled image P3 is restored to the sparse image P2 using the scrambling matrix MS which is generated by the Algorithm 1. An
+inverse sparse operation is performed on P2 to obtain the decrypt image P1.
+Through the above steps, the decryption process is successfully completed.
+
+
+(a) “Lena”	(b) CR=0.75	(c) CR=0.625	(d) CR=0.5	(e) CR=0.25
+Fig. 14: The decrypt images of “Lena” image with different CR
+
+
+(a) “Baboon”	(b) CR=0.75	(c) CR=0.625	(d) CR=0.5	(e) CR=0.25
+Fig. 15: The decrypt images of “Baboon” image with different CR
+
+
+(a) “Lena”	(b) “Lena” secret image	(c) “aerial”	(d) “Lena” cipher image
+
+			
+
+(e) “Baboon”	(f)	“Baboon”	secret image
+(g) “airplane”	(h)	“Baboon”	cipher image
+
+Fig. 16: The histogram of the plaintext image, secret image, carrier image, cipher image
+
+Experimental results and analysis
+In the paper, simulation experiments were conducted on the proposed solution, yielding corresponding experimental results. The simulation experiments were simulated and implemented using Python 3.8 on a personal computer
+
+equipped with an Intel Core i7-8700 processor running at 3.20GHz and 16GB of RAM.
+Simulation Experiment Results
+At the initial stage, the Logistic chaotic system is configured with r = 3.9 and X0 = 0.7. Simultaneously, the 2D-CS2M system starts with an initial state of (x0, y0) = (0.5, 0.1), and its control parameters are set as a = 9 and b = 6. Additionally, there are some extra parameters, including m0 = 128, m1 = 200, H = 3000 and CR = 0.75.
+For performance testing, the proposed scheme utilized standardized test charts, namely, the images “Lena” and “Baboon,” each with sizes of
+512 × 512. Moreover, the carrier images “air-plane” and “aerial” were incorporated, featuring larger sizes of 1024 × 1024. It can be seen from Fig.12 and Fig. 13 that the plaintext image undergoes efficient compression and encryption, transforming into an intermediate secret image with noise-like characteristics, which effectively safeguards the content of the plaintext image. The size of the compressed and encrypted secret image is only 3/4 of the original plaintext image, determined by the CR.
+Moreover, the cipher image exhibits visual semantic security, closely resembling the carrier image, allowing seamless embedding of the secret image. During the recovery process, participants can generate a restored cipher image. There is no visual disparity among the carrier image, cipher image, and the recovered cipher image, where the recovered cipher image hides the secret image. Eventually, the secret image is extracted from the recovered cipher image, leading to the decrypted image, which visually aligns with the corresponding plaintext image.
+Key-space Analysis
+The key-space refers to the collection of all possible keys within a cryptographic system. The purpose of key-space analysis is to assess the resistance of a cryptographic system against attacks such as the brute-force attacks. For an effective image encryption system, the key space should be at least 2100[42]. In this encryption scheme, the key-space includes the initial parameters X(0), µ of the Logistic chaotic system and the initial parameters a, b, x(0), y(0) of the 2D-SC chaotic system. Under the condition of double-precision
+data types, the algorithm’s key is composed of six parameters µ, a, b, X(0), x(0), y(0), resulting in a total key space of approximately 1090 far exceeding 2100. Therefore, the proposed scheme is expected to withstand the brute-force attacks, as its key-space reaches the optimal value.
+
+Image Quality Analysis
+Image quality analysis plays a crucial role in scheme evaluation. For the proposed solution, the feasibility of the scheme ultimately depends on the final quality of image recovery.
+The images in Fig.14 and Fig. 15 showcase the decrypt images at compression ratios of 0.75, 0.625, 0.5, and 0.25, respectively. By observing the images in the figures, it is evident that the quality of image reconstruction gradually deteriorates with a decrease in compression ratio. Particularly, at a compression ratio of approximately 0.5, the reconstructed image quality remains acceptable. When the compression ratio decreases to 0.25, although the reconstructed image becomes blurry, it is still recognizable.
+To objectively assess the relationship between decrypt images and plaintext images at different compression ratios in Fig.14 and Fig. 15, the Peak Signal-to-Noise Ratio (PSNR) is introduced as a metric to measure the quality of image recovery. Mathematically, PSNR is expressed as:
+MAX2
+PSNR = 10 × log10( MSE )	(18)
+Where MAX and MSE represent the maximum pixel and mean square error of the image, respectively.
+Table 2 provides detailed PSNR values for each decrypted image at different compression ratios. Visually, when the compression ratio is above 0.5, the reconstructed images exhibit relatively clear features. By observing the associated PSNR values, it can be concluded that these values are all above or close to 28dB, and the reconstructed images are of better quality compared to Refs.
+[14] and [20], further supporting the observation that the images are reconstructed more clearly at higher compression ratios.
+
+
+Table 2: The PSNR values at different compression ratios.
+
+
+Histogram Analysis
+Histograms offer a visual representation of data distribution, facilitating an understanding of the shape, central tendency, and dispersion of the data. In cryptography, when assessing the performance of a cryptographic system, the pixel distribution in normal images is often more concentrated, whereas the pixel distribution in encrypted images tends to be more evenly spread[43].
+In this section, we showcase the efficacy of encrypting the plaintext image and highlight the resemblance between the carrier image and the cipher image. “Lena” and “Baboon” are two plaintext images. And “aerial” and “airplane” are two carrier images. They are individually subjected to the proposed encryption scheme for statistical analysis experiments. The analysis results, illustrated in Fig. 16, correspond sequentially to the plaintext image, secret image, carrier image and cipher image in Section 5.1. As evident from the Fig. 16, the pixel distribution of the secret image and shadow images are approximately uniform, indicating effective concealment of statistical characteristics from the plaintext image. Furthermore, the histogram of the carrier image closely matches that of the corresponding cipher image, making it visually indistinguishable to the human eye. This suggests that the system possesses resistance against the steganographic
+attack, rendering it impossible for attackers to analyze the hidden secret information.
+
+Correlation Analysis
+The effectiveness of an image encryption scheme is determined by evaluating the strength of correlation among pixels and the degree of scrambling. The performance of the encryption scheme can be assessed by measuring correlation coefficients to gauge the inter-pixel correlation within the image[44]. The mathematical expression of the correlation coefficient is
+Cov(a, b)
+γab = √D(a) · √D(b)	(19)
+
+where D(·), and Cov(·) represent the variance and covariance of image pixels, respectively, and γab denotes the correlation between image pixels.
+We conducted a correlation analysis on pixels in Fig.12 as outlined in Section 5.1. Randomly selecting 8000 pairs of adjacent pixels, we summarized the analysis results, as depicted in Fig. 17 and Fig. 18. They reveal a similarity in correlation between the carrier image, cipher image and the recovered image, indicating successful concealment of the embedded secret image. Simultaneously, the similarity in correlation between the plaintext image and the decrypted image suggests the successful restoration of transmitted information. Furthermore, the lower correlation in image pixel values between the secret image and the shadow image implies a robust scrambling effect, making it challenging for attackers to extract useful information. This not only ensures the effectiveness of the encryption and decryption process but also guarantees the secure transmission and confidentiality of information.
+Differential Attack Analysis
+Differential attacks involve observing slight changes in the plaintext, analyzing the corresponding variations in ciphertext, and inferring certain information about the internal workings of the encryption algorithm. To quantitatively measure the encryption algorithm’s resistance to differential attacks, two commonly used metrics are Pixel Change Rate (NPCR) and Unified Average Change Intensity (UACI). The mathematical
+
+		
+horizontal axis	vertical axis	diagonal axis
+“Lena”
+
+horizontal axis	vertical axis	diagonal axis
+“aerial”
+
+horizontal axis	vertical axis	diagonal axis
+“Lena” secret image
+
+horizontal axis	vertical axis	diagonal axis
+“Lena” cipher image
+
+horizontal axis	vertical axis	diagonal axis
+“Lena” shadow image
+Fig. 17: Correlation distribution of image pixels during the encryption phase with (a) “Lena”, (b) “aerial”, (c) “Lena” secret image, (d) “Lena” cipher image and (e) “Lena” shadow image.
+
+expressions for NPCR and UACI are as follows:	where
+
+
+
+NPCR =
+1	Σ Σ
+
+
+
+δi,j	(20) 17
+
+δi,j =
+1, C1(i, j) ̸= C2(i, j)	(21)
+0, C (i, j) = C (i, j)
+
+N × M i=1 j=1	1	2
+
+		
+horizontal axis	vertical axis	diagonal axis
+Recoverd “Lena” cipher image
+
+horizontal axis	vertical axis	diagonal axis
+Extracted “Lena” cipher image
+
+horizontal axis	vertical axis	diagonal axis
+“Lena” decrypt image
+Fig. 18: Correlation distribution of image pixels during the decryption phase with (a) Recoverd “Lena” cipher image, (b) Extracted “Lena” cipher image, and (c) “Lena” decrypt image.
+
+
+(a) Plaintext image	(b) r ≥ 5	(c) r = 1
+
+r = 2	(e) r = 3	(f) r = 4
+Fig. 19: The recovered and decrypted images obtained using different numbers of shadow images.
+
+
+and	Here, M and N represent the width and height
+
+
+N  M	′
+of the image, Ci,j and C′	denote the pixel val-
+
+UACI = 	1	 Σ Σ ♣Ci,j − Ci,j ♣ × 100%	ues at position (i, j) in the pre-encryption and
+
+N × M i=1 j=1
+255
+18
+(22)
+
+post-encryption images, respectively. As per information from Ref. [45], the NPCR is projected to reach 99.6094%, while the UACI is expected to be 33.4635%.
+Table 3 presents the numerical results of the experiment. It is essential to emphasize that the comparison in the experiment is exclusively focused on the encrypted images, as the cipher images generated by this algorithm possess visual security. In comparison with Ref.[14], Ref.[45], Ref.[46] and Ref.[47], the recorded values in Table 3 exhibit noticeable fluctuations within the proximity of standard values, indicating excellent performance in diffusion for the proposed cryptographic system. This effectively resists differential attacks.
+
+Table 3: The results of the resistance to differential attacks analysis
+
+
+
+Cipher Image Recovery Analysis
+This approach employs secret image sharing to generate shadow messages, which are then transmitted to recipients through the public channel. In this section, we conducted an analysis of the recovery of cipher images under different shadow images. As the shadow images are shared, the cipher images are embedded within them. Successful recovery of the cipher images was achieved by applying Lagrange interpolation to the shadow images. The process of image decryption and recovery by the receiver under different numbers
+of shadow images (r) is illustrated in Figure 19. It is evident that successful decryption occurs only when the number of shadow images meets the specified threshold r 5. However, when shadow images are insufficient, the recovered and decrypted image appears as pure noise, lacking useful information. Thus, when the number of participating recipients falls short of the designated threshold r, valuable information cannot be extracted from the recovered cipher image. Moreover, this scheme successfully addresses the issue of fraudulent behavior by individual recipients, enhancing overall security.
+
+Conclusion
+We present a novel two-dimensional sine-cosine chaotic system and a novel secure multi-party hybrid encryption sharing scheme. Through simulation experiments, the proposed encryption scheme is demonstrated to provide sufficient security while effectively resisting various common attacks, exhibiting commendable visual security and compression performance. There are three advantages as follows:
+The scheme leverages the 2D-SC chaotic system and Logistic chaotic system for operations such as position permutation, compression encryption, and bidirectional diffusion, aiming to enhance the algorithm’s compression performance and scrambling effect.
+Through the application of image steganography techniques, the secret image acquires robust resistance against steganalysis and high imperceptibility.
+The adoption of secret image sharing technology equips the scheme with capabilities for covert transmission, secure communication, and intrusion resistance, effectively preventing fraudulent activities from the sender.
+We also conduct a detailed analysis of the proposed 2D-SC chaotic system, including initial value sensitivity, phase plotting, analysis of fixed point and its stability, bifurcation diagrams, Lyapunov exponents and NIST randomness test. This system exhibits excellent sensitivity to initial conditions, more stronger ergodicity and a wide range of chaotic intervals. Additionally, the system equations are remarkably simple, facilitating ease of implementation. It proves to be highly suitable for chaotic encryption, a fact supported by
+
+the secure multi-party hybrid encryption scheme
+[3] F.
+O¨ zkaynak, Brief review on application
+
+proposed in this paper. Furthermore, the 2D-SC chaotic system displays robust generalization capabilities, making it successfully applicable to other cryptographic systems.
+Acknowledgments. This work is supported by Natural Science Foundation of China (62103210), Major scientic and technological innovation projects of Shandong Province (No.2020CXGC010901), Shandong Province Natural Science Foundation (Nos.ZR2023MF089, ZR2021MF073 and ZR2023QF036), the industry-university-research collaborative innovation fund project of Qilu University of Technology (Shandong Academy of Sciences) (Grant Nos. 2021CXY-13, 2021CXY-14) and the Youth Innovation Technology Support Plan Project of colleges in Shandong Province (2021KJ025).
+Data Availability Statement. Some or all data, models or code generated or used during the study are available from the corresponding author by request.
+
+Declarations
+Conflict of interest. The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. The authors have no relevant financial or non-financial interests to disclose.
+
+References
+A.	Mohanarathinam,	S.	Kamalraj,
+G.	Prasanna	Venkatesan,	R.V.	Ravi,
+C. Manikandababu, Digital watermarking techniques for image security: a review. J Ambient Intell Humaniz Comput 11, 3221–3229 (2020)
+F. Zhang, K. Sun, Y. Chen, H. Zhang,
+C. Jiang, Parameters identification and adaptive tracking control of uncertain complex-variable chaotic systems with complex parameters. Nonlinear Dyn. 95, 3161–3176
+(2019)
+of nonlinear dynamics in image encryption. Nonlinear Dyn. 92(2), 305–313 (2018)
+N.K. Pareek, V. Patidar, K.K. Sud, Image encryption using chaotic logistic map. Image Vis Comput 24(9), 926–934 (2006)
+Y. Zhou, L. Bao, C.P. Chen, A new 1d chaotic system for image encryption. Signal Process. 97, 172–182 (2014)
+F. Zhang, X. Zhang, M. Cao, F. Ma, Z. Li, Characteristic analysis of 2d lag-complex logistic map and its application in image encryption. IEEE MultiMedia 28(4), 96–106
+(2021)
+T. Gao, Z. Chen, A new image encryption algorithm based on hyper-chaos. Physics letters A 372(4), 394–400 (2008)
+Z. Man, J. Li, X. Di, Y. Sheng, Z. Liu, Double image encryption algorithm based on neural network and chaos. Chaos Solitons Fractals 152, 111318 (2021)
+S.M. Seyedzadeh, S. Mirzakuchaki, A fast color image encryption algorithm based on coupled two-dimensional piecewise chaotic map.  Signal Process. 92(5), 1202–1215
+(2012)
+H. Zhu, C. Zhao, X. Zhang, A novel image encryption–compression scheme using hyper-chaos and chinese remainder theorem. Signal Process Image Commun 28(6), 670–680
+(2013)
+X. Chai, Z. Gan, Y. Chen, Y. Zhang, A visually secure image encryption scheme based on compressive sensing. Signal Process. 134, 35–51 (2017)
+X. Wang, C. Liu, D. Jiang, A novel triple-image encryption and hiding algorithm based on chaos, compressive sensing and 3d dct. Inf. Sci. 574, 505–527 (2021)
+R.G. Baraniuk, Compressive sensing [lecture notes]. IEEE Signal Process Mag 24(4), 118–121 (2007)
+
+N. Zhou, S. Pan, S. Cheng, Z. Zhou, Image compression–encryption scheme based on hyper-chaotic system and 2d compressive sensing.  Opt Laser Technol 82, 121–133
+(2016)
+R. Huang, K. Rhee, S. Uchida, A parallel image encryption method based on compressive sensing. Multimed. Tools. Appl. 72, 71–93 (2014)
+N. Zhou, A. Zhang, F. Zheng, L. Gong, Novel image compression–encryption hybrid algorithm based on key-controlled measurement matrix in compressive sensing. Opt Laser Technol 62, 152–160 (2014)
+L. Gong, K. Qiu, C. Deng, N. Zhou, An image compression and encryption algorithm based on chaotic system and compressive sensing. Opt Laser Technol 115, 257–267 (2019)
+D. Xie, H. Peng, L. Li, Y. Yang, Semi-tensor compressed sensing. Digital Signal Processing 58, 85–92 (2016)
+D.L. Donoho, M. Elad, Optimally sparse representation in general (nonorthogonal) dictionaries via ℓ1 minimization. Proceedings of the National Academy of Sciences 100(5), 2197–2202 (2003)
+Q. Xu, K. Sun, C. Cao, C. Zhu, A fast image encryption algorithm based on compressive sensing and hyperchaotic map. Opt Lasers Eng 121, 203–214 (2019)
+D.L. Donoho, Compressed sensing. IEEE Trans. Inf. Theory 52(4), 1289–1306 (2006)
+M.F. Duarte, Y.C. Eldar, Structured compressed sensing: From theory to applications. IEEE Trans. Signal Process. 59(9), 4053–
+4085 (2011)
+E.J. Candes, T. Tao, Decoding by linear programming. IEEE Trans. Inf. Theory 51(12), 4203–4215 (2005)
+E.J. Candes, The restricted isometry property and its implications for compressed sensing. C R Phys 346(9-10), 589–592 (2008)
+E.J. Cand`es, J. Romberg, T. Tao, Robust uncertainty principles: Exact signal reconstruction from highly incomplete frequency information. IEEE Trans. Inf. Theory 52(2), 489–509 (2006)
+H. Peng, Y. Mi, L. Li, H.E. Stanley, Y. Yang, P-tensor product in compressed sensing. IEEE Internet Things J. 6(2), 3492–3511
+(2018)
+A. Graham, Kronecker products and matrix calculus with applications (Courier Dover Publications, 2018)
+D. Xiao, M. Zhao, M. Wang, Low-cost and secure multi-image encryption scheme based on p-tensor product compressive sensing. Opt Laser Technol 140, 107077 (2021)
+T. Blumensath, M.E. Davies, Iterative thresholding for sparse approximations. J Fourier Anal Appl 14, 629–654 (2008)
+S.G. Mallat, Z. Zhang, Matching pursuits with time-frequency dictionaries. IEEE Trans. Signal Process. 41(12), 3397–3415
+(1993)
+H. Wang, F. Zhang, J. Wang, T. Huang,
+J. Huang, X. Liu, Generalized nonconvex approach for low-tubal-rank tensor recovery. IEEE Trans Neural Netw Learn Syst 33(8), 3305–3319 (2021)
+C.C. Thien, J.C. Lin, Secret image sharing. Comput Graph 26(5), 765–770 (2002)
+C.C. Lin, W.H. Tsai, Secret image sharing with steganography and authentication. J Syst Softw 73(3), 405–414 (2004)
+A. Akhshani, A. Akhavan, S.C. Lim, Z. Hassan, An image encryption scheme based on quantum logistic map. Commun Nonlinear Sci Numer Simul 17(12), 4653–4661 (2012)
+I. Dobson, H.D. Chiang, Towards a theory of voltage collapse in electric power systems. Syst. Control. Lett. 13(3), 253–262 (1989)
+
+A. Hyvarinen, Fast and robust fixed-point algorithms for independent component analysis. IEEE Trans. Neural Netw. 10(3), 626–634 (1999)
+A. Wolf, Quantifying chaos with lyapunov. Chaos p. 273 (1986)
+P. Zhou, X. Hu, Z. Zhu, J. Ma, What is the most suitable lyapunov function? Chaos Solitons Fractals 150, 111154 (2021)
+A. RUKHIN, A statistical test suite for random and pseudorandom number generators for cryptographic applications. NIST Special Publication 800-22 (2001)
+X. Chai, X. Zheng, Z. Gan, D. Han, Y. Chen, An image encryption algorithm based on chaotic system and compressive sensing. Signal Process. 148, 124–144 (2018)
+J.M. Shapiro, Embedded image coding using zerotrees of wavelet coefficients. IEEE Trans. Signal Process. 41(12), 3445–3462 (1993)
+F. Sun, S. Liu, Z. Li, Z. Lu¨, A novel image encryption scheme based on spatial chaos map. Chaos Solitons Fractals 38(3), 631–640
+(2008)
+X. Wang, L. Feng, H. Zhao, Fast image encryption algorithm based on parallel computing system. Inf. Sci. 486, 340–358 (2019)
+X. Wang, L. Teng, X. Qin, A novel colour image encryption algorithm based on chaos. Signal Process. 92(4), 1101–1108 (2012)
+Y. Wu, J.P. Noonan, S. Agaian, et al., Npcr and uaci randomness tests for image encryption. Cyber journals: multidisciplinary journals in science and technology, Journal of Selected Areas in Telecommunications (JSAT) 1(2), 31–38 (2011)
+H. Wang, D. Xiao, M. Li, Y. Xiang, X. Li, A visually secure image encryption scheme based on parallel compressive sensing. Signal Process. 155, 218–232 (2019)
+X. Wang, Y. Su, Image encryption based on compressed sensing and dna encoding. Signal Process Image Commun 95, 116246 (2021)
+
+--- TABLE 1 ---
+Statistical test item | p-value | Pass rate | Results
+Frequency | 100/100 | 0.957933 | Pass
+BlockFrequency | 99/100 | 0.834308 | Pass
+CumulativeSums(forward) | 99/100 | 0.816537 | Pass
+CumulativeSums(reverse) | 100/100 | 0.987896 | Pass
+LongestRuns | 100/100 | 0.096578 | Pass
+Rank | 98/100 | 0.851383 | Pass
+FFT | 99/100 | 0.289667 | Pass
+NonOverlappingTemplate | 100/100 | 0.964295 | Pass
+OverlappingTemplate | 96/100 | 0.455937 | Pass
+ApproximateEntropy | 100/100 | 0.249284 | Pass
+RandomExcursions | 98/99 | 0.772760 | Pass
+RandomExcursionsVariant | 96/97 | 0.944046 | Pass
+Serial | 97/100 | 0.897763 | Pass
+Serial | 98/100 | 0.719747 | Pass
+LinearComplexity | 99/100 | 0.616305 | Pass
+
+--- TABLE 2 ---
+Image | 75% | 62.5% | 50% | 25%
+
+Lena | 
+32.39 dB | 
+32.05 dB | 
+29.99 dB | 
+24.28 dB
+
+Baboon | 
+30.05 dB | 
+28.75 dB | 
+28.32 dB | 
+22.08 dB
+
+
+Lena[14] | 
+29.21 dB | 
+—— | 
+26.50 dB | 
+24.12 dB
+
+
+Lena[20] | 
+30.68 dB | 
+—— | 
+25.99 dB | 
+17.41 dB
+
+--- TABLE 3 ---
+Image | NPCR (%) | UACI (%)
+Lena | 99.73 | 34.65
+Baboon | 99.71 | 33.38
+Lena[14] | 99.49 | 33.44
+Lena[45] | 99.55 | 33.27
+Lena[46] | 99.51 | 33.12
+Baboon[46] | 99.62 | 33.53
+Lena[47] | 99.60 | 33.49
+Baboon[47] | 99.61 | 33.48
